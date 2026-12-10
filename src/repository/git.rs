@@ -11,7 +11,7 @@ use anyhow::{Context, Result, anyhow};
 const COMMAND_TIMEOUT: Duration = Duration::from_secs(120);
 // Keep short commands responsive without busy-waiting.
 const POLL_INTERVAL: Duration = Duration::from_millis(20);
-// Show the end of Git's error output, where Git puts its reason, within a fixed size.
+// Git prints its reason near the end. Keep the error short.
 const ERROR_LINES: usize = 20;
 const ERROR_BYTES: u64 = 4096;
 const FAILED: &str = "Git failed; check repository access, the commit ID, and your Git credential helper or SSH configuration";
@@ -49,7 +49,8 @@ pub(super) fn run(directory: &Path, args: &[&OsStr], output: File) -> Result<()>
         .stdin(Stdio::null())
         .stdout(output)
         .stderr(errors.try_clone()?);
-    // Keep credential helpers and SSH configuration; discard repository-local process state.
+    // Keep credential helpers and SSH configuration. Remove repository-local state. Remove traces,
+    // which can expose credentials and fill the error.
     for name in [
         "GIT_DIR",
         "GIT_WORK_TREE",
