@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026.12.0 (unreleased)
+
+### Bug fixes
+
+- When Git fails or times out, the error now ends with the last lines of Git's error output, such
+  as `fatal: could not read Username` (at most 20 lines and 4 KiB).
+
 ## 2026.11.6 (2026-11-20)
 
 ### Features

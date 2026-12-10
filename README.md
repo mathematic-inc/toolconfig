@@ -272,8 +272,10 @@ access to the shared repository.
 this with a read-only GitHub App token. Test access with `git ls-remote <url>`
 without prompting. ToolConfig disables Git terminal prompts and times out Git
 commands after two minutes. Keep tokens out of URLs and sources; ToolConfig
-rejects embedded HTTPS credentials and suppresses Git's raw error output to
-avoid disclosing credentials.
+rejects embedded HTTPS credentials. When Git fails or times out, the error
+ends with the last lines of Git's error output (at most 20 lines and 4 KiB).
+Make sure that your credential helper does not write secrets to its error
+output.
 
 Fetched commits are stored in the user's cache directory under
 `toolconfig/repos`. Set `TOOLCONFIG_REPO_CACHE_DIR` to choose another location;

@@ -320,6 +320,21 @@ fn unavailable_and_invalid_imports_preserve_generated_files() {
 }
 
 #[test]
+fn failed_fetch_reports_the_error_output_of_git() {
+    let fixture = Fixture::new();
+    fixture.write("source/.toolconfig.toml", SHARED);
+    let revision = fixture.commit();
+    fs::remove_dir_all(fixture.path("source")).unwrap();
+    fixture.configure(&revision, "");
+    let error = fixture.fail(&["generate"]);
+    assert!(error.contains("Git failed"), "{error}");
+    assert!(
+        error.contains("does not appear to be a git repository"),
+        "{error}"
+    );
+}
+
+#[test]
 fn invalid_specs_fail_without_fetching_or_disclosing_credentials() {
     let fixture = Fixture::new();
     for spec in [
@@ -513,7 +528,7 @@ fn public_http_transport_works_without_credentials() {
 }
 
 #[test]
-fn private_http_transport_uses_git_credential_helper_and_redacts_failures() {
+fn private_http_transport_uses_git_credential_helper() {
     let fixture = Fixture::new();
     fixture.write("source/.toolconfig.toml", SHARED);
     let revision = fixture.commit();
@@ -524,7 +539,6 @@ fn private_http_transport_uses_git_credential_helper_and_redacts_failures() {
     fixture.configure(&revision, "");
     let error = fixture.fail(&["generate"]);
     assert!(error.contains("credential helper or SSH"), "{error}");
-    assert!(!error.contains("fixture-secret"), "{error}");
     fixture.git_config(
         "credential.helper",
         "!f() { printf '%s\\n' 'username=reader' 'password=fixture-secret'; }; f",
