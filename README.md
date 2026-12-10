@@ -162,13 +162,13 @@ source.
   EditorConfig.
 
 Add
-`#:schema https://github.com/mathematic-inc/toolconfig/releases/download/v2026.11.6/toolconfig.schema.json`
+`#:schema https://github.com/mathematic-inc/toolconfig/releases/download/v2026.12.0/toolconfig.schema.json`
 at the top for completion in Taplo, Tombi and other TOML editors.
 
 ### Pkl sources
 
 ```pkl
-amends "package://github.com/mathematic-inc/toolconfig/releases/download/v2026.11.6/toolconfig@2026.11.6#/ToolConfig.pkl"
+amends "package://github.com/mathematic-inc/toolconfig/releases/download/v2026.12.0/toolconfig@2026.12.0#/ToolConfig.pkl"
 
 local width = 100
 

@@ -1,6 +1,6 @@
 # Changelog
 
-## 2026.12.0 (unreleased)
+## 2026.12.0 (2026-12-10)
 
 ### Bug fixes
 
