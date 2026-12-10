@@ -19,4 +19,8 @@ exclude =
 
 steps {
   ["toolconfig"] { check = "cargo run --quiet -- generate --strict" }
+  ["pkl"] {
+    // The example amends the package of its own release, which exists only after the tag.
+    exclude = super.exclude + List("examples/pkl/.toolconfig.pkl")
+  }
 }
