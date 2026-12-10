@@ -1,5 +1,13 @@
 # Changelog
 
+## 2026.12.0 (unreleased)
+
+### Bug fixes
+
+- A failed or timed out Git command now adds the last lines of Git's error output to the error
+  (at most 20 lines and 4 KiB), such as `fatal: could not read Username`. The error showed only
+  `Git failed` before.
+
 ## 2026.11.6 (2026-11-20)
 
 ### Features

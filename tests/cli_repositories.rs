@@ -320,6 +320,21 @@ fn unavailable_and_invalid_imports_preserve_generated_files() {
 }
 
 #[test]
+fn failed_fetch_reports_the_error_text_of_git() {
+    let fixture = Fixture::new();
+    fixture.write("source/.toolconfig.toml", SHARED);
+    let revision = fixture.commit();
+    fs::remove_dir_all(fixture.path("source")).unwrap();
+    fixture.configure(&revision, "");
+    let error = fixture.fail(&["generate"]);
+    assert!(error.contains("Git failed"), "{error}");
+    assert!(
+        error.contains("does not appear to be a git repository"),
+        "{error}"
+    );
+}
+
+#[test]
 fn invalid_specs_fail_without_fetching_or_disclosing_credentials() {
     let fixture = Fixture::new();
     for spec in [
