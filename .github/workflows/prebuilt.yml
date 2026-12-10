@@ -189,6 +189,8 @@ jobs:
         env:
           TARGET: ${{ matrix.target }}
           GH_TOKEN: ${{ github.token }}
+          # The job installs the release that this run just published.
+          MISE_MINIMUM_RELEASE_AGE: 0s
         run: |
           version="$(awk -F'"' '/^version = / { print $2; exit }' "$MANIFEST")"
           test -n "$version"
